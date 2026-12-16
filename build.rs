@@ -76,7 +76,8 @@ fn configure_builder(
 ) -> bindgen::Builder {
     builder = builder
         .use_core()
-        .allowlist_file(r"(^|[/\\])amdxdna_accel\.h$")
+        .wrap_unsafe_ops(true)
+        .allowlist_file(r"^(?:.*[/\\])?amdxdna_accel\.h$")
         .ignore_functions()
         .prepend_enum_name(false)
         .derive_debug(true)
