@@ -96,4 +96,18 @@ pub mod safe {
         syncobj_handle: u32,
         _not_send_sync: PhantomData<*const ()>,
     }
+
+    impl HwCtx {
+        pub const fn umq_doorbell(&self) -> u32 {
+            self.umq_doorbell
+        }
+
+        pub const fn handle(&self) -> u32 {
+            self.handle
+        }
+
+        pub const fn syncobj_handle(&self) -> u32 {
+            self.syncobj_handle
+        }
+    }
 }
