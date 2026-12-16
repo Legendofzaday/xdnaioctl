@@ -1,0 +1,17 @@
+[package]
+name = "xdnaioctl"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+description = "auto generated amdxdna ioctl bindings."
+repository = "https://github.com/Legendofzaday/xdnaioctl"
+readme = "README.md"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[build-dependencies]
+bindgen = "0.73.2"
