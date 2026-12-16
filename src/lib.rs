@@ -7,11 +7,12 @@ pub mod raw {
 
 pub mod safe {
     use crate::raw::*;
-    use libc::*;
+    use core::marker::PhantomData;
 
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash)]
     #[repr(u8)]
     pub enum PowerMode {
+        #[default]
         Default = POWER_MODE_DEFAULT as u8,
         Low = POWER_MODE_LOW as u8,
         Medium = POWER_MODE_MEDIUM as u8,
@@ -19,16 +20,56 @@ pub mod safe {
         Turbo = POWER_MODE_TURBO as u8,
     }
 
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    impl From<PowerMode> for u8 {
+        fn from(v: PowerMode) -> Self {
+            v as u8
+        }
+    }
+
+    impl TryFrom<u8> for PowerMode {
+        type Error = u8;
+        fn try_from(v: u8) -> Result<Self, Self::Error> {
+            match v as u32 {
+                POWER_MODE_DEFAULT => Ok(Self::Default),
+                POWER_MODE_LOW => Ok(Self::Low),
+                POWER_MODE_MEDIUM => Ok(Self::Medium),
+                POWER_MODE_HIGH => Ok(Self::High),
+                POWER_MODE_TURBO => Ok(Self::Turbo),
+                _ => Err(v),
+            }
+        }
+    }
+
+    #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash)]
     #[repr(u32)]
     pub enum Priority {
         Low = AMDXDNA_QOS_LOW_PRIORITY,
+        #[default]
         Normal = AMDXDNA_QOS_NORMAL_PRIORITY,
         High = AMDXDNA_QOS_HIGH_PRIORITY,
         Realtime = AMDXDNA_QOS_REALTIME_PRIORITY,
     }
 
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    impl From<Priority> for u32 {
+        fn from(v: Priority) -> Self {
+            v as u32
+        }
+    }
+
+    impl TryFrom<u32> for Priority {
+        type Error = u32;
+        fn try_from(v: u32) -> Result<Self, Self::Error> {
+            match v {
+                AMDXDNA_QOS_LOW_PRIORITY => Ok(Self::Low),
+                AMDXDNA_QOS_NORMAL_PRIORITY => Ok(Self::Normal),
+                AMDXDNA_QOS_HIGH_PRIORITY => Ok(Self::High),
+                AMDXDNA_QOS_REALTIME_PRIORITY => Ok(Self::Realtime),
+                _ => Err(v),
+            }
+        }
+    }
+
+    #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Hash)]
     #[repr(C)]
     pub struct QosConfig {
         pub gops: u32,
@@ -39,7 +80,7 @@ pub mod safe {
         pub priority: Priority,
     }
 
-    #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+    #[derive(Debug)]
     #[repr(C)]
     pub struct HwCtx {
         _ext: u64,
@@ -53,5 +94,6 @@ pub mod safe {
         umq_doorbell: u32,
         handle: u32,
         syncobj_handle: u32,
+        _not_send_sync: PhantomData<*const ()>,
     }
 }
