@@ -1,9 +1,9 @@
 [package]
 name = "xdnaioctl"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 license = "AGPL-3.0-only"
-description = "auto generated amdxdna ioctl bindings."
+description = "Auto generated bindings for amdxdna driver"
 repository = "https://github.com/Legendofzaday/xdnaioctl"
 readme = "README.md"
 
