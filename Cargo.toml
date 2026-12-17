@@ -13,6 +13,3 @@ strip = true
 
 [build-dependencies]
 bindgen = "0.73.2"
-
-[dependencies]
-libc = { version = "0.2.191", default-features = false }
