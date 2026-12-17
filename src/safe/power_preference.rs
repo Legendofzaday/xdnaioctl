@@ -16,7 +16,7 @@ const POWER_MODE_MEDIUM_U8: u8 = POWER_MODE_MEDIUM as u8;
 const POWER_MODE_HIGH_U8: u8 = POWER_MODE_HIGH as u8;
 const POWER_MODE_TURBO_U8: u8 = POWER_MODE_TURBO as u8;
 
-#[derive(Clone, Copy, Debug, Default, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[derive(Clone, Copy, Debug, Default, Eq, Hash, PartialEq)]
 #[repr(u8)]
 pub enum PowerPreference {
     #[default]
