@@ -13,17 +13,6 @@ pub enum QosPriority {
     RealTime = AMDXDNA_QOS_REALTIME_PRIORITY,
 }
 
-impl QosPriority {
-    const fn rank(self) -> u8 {
-        match self {
-            Self::Low => 0,
-            Self::Normal => 1,
-            Self::High => 2,
-            Self::RealTime => 3,
-        }
-    }
-}
-
 impl Ord for QosPriority {
     fn cmp(&self, other: &Self) -> core::cmp::Ordering {
         self.rank().cmp(&other.rank())
@@ -33,6 +22,17 @@ impl Ord for QosPriority {
 impl PartialOrd for QosPriority {
     fn partial_cmp(&self, other: &Self) -> Option<core::cmp::Ordering> {
         Some(self.cmp(other))
+    }
+}
+
+impl QosPriority {
+    const fn rank(self) -> u8 {
+        match self {
+            Self::Low => 0,
+            Self::Normal => 1,
+            Self::High => 2,
+            Self::RealTime => 3,
+        }
     }
 }
 
