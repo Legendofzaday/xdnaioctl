@@ -1,3 +1,3 @@
 [build]
 rustflags = ["-C", "target-cpu=znver4"]
-target-dir = "/tmp/xdna2ioctl"
+target-dir = "/tmp/xdnaioctl"
