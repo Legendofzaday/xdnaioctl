@@ -12,3 +12,17 @@ pub enum PowerPreference {
     High = POWER_MODE_HIGH as u8,
     Turbo = POWER_MODE_TURBO as u8,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test() {
+        assert_eq!(POWER_MODE_DEFAULT, 0, "PowerPreference value mismatch");
+        assert_eq!(POWER_MODE_LOW, 1, "PowerPreference value mismatch");
+        assert_eq!(POWER_MODE_MEDIUM, 2, "PowerPreference value mismatch");
+        assert_eq!(POWER_MODE_HIGH, 3, "PowerPreference value mismatch");
+        assert_eq!(POWER_MODE_TURBO, 4, "PowerPreference value mismatch");
+    }
+}
